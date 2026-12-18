@@ -1,8 +1,12 @@
 #EXTM3U
 #EXTINF:-1,CityNews Calgary / Edmonton
 https://citynewsregional.akamaized.net/hls/live/1024053/Regional_Live_8/master.m3u8
+#EXTINF:-1,CTV News
+https://jmp2.uk/stvp-CA1400004AE
 #EXTINF:-1,CBC News Calgary
 https://amagi-streams.akamaized.net/hls/live/2113388/cbccalgary/master.m3u8
+#EXTINF:-1,CBC News Edmonton
+https://amagi-streams.akamaized.net/hls/live/2113387/cbcedmonton/master.m3u8
 #EXTINF:-1,CBC News Explore
 https://amagi-streams.akamaized.net/hls/live/2110962/cbcexplore/master.m3u8
 #EXTINF:-1,Global News Calgary
