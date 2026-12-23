@@ -231,12 +231,14 @@ class Spider(BaseSpider):
     # ================= TVBox 接口 =================
 
     # Catalog labels taken from the corresponding public catalog interface.
+    COMMON_AREAS = ["中国大陆", "中国香港", "中国台湾", "美国", "日本", "韩国", "英国", "法国", "印度", "加拿大", "泰国"]
+
     AREAS = {
-        "movie": ["中国大陆", "中国香港", "中国台湾", "美国", "日本", "韩国", "英国", "法国", "印度", "加拿大"],
-        "series": ["中国大陆", "中国香港", "中国台湾", "美国", "韩国", "日本", "英国", "泰国"],
+        "movie": COMMON_AREAS + ["其他"],
+        "series": COMMON_AREAS + ["其他"],
         "documentary": ["中国大陆", "美国", "英国", "日本"],
         "anime": ["中国大陆", "日本", "美国"],
-        "variety": ["中国大陆", "韩国", "美国"],
+        "variety": COMMON_AREAS + ["其他"],
     }
 
     GENRES = {
@@ -288,8 +290,13 @@ class Spider(BaseSpider):
         # Unfiltered catalog is returned in descending updated_at order by the server.
         if tid and tid != "all":
             for key in ("area", "year", "genre"):
-                if extend.get(key):
-                    params[key] = str(extend[key])
+                value = extend.get(key)
+                if not value:
+                    continue
+                if key == "area" and value == "其他" and tid in ("movie", "series", "variety"):
+                    params["exclude_areas"] = ",".join(self.COMMON_AREAS)
+                else:
+                    params[key] = str(value)
 
         search = "?" + urlencode(params)
         data = self._get("/v1/browse/catalog", search)
