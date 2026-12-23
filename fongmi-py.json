@@ -1,0 +1,284 @@
+{
+  "sites": [
+    {
+      "key": "py_0024",
+      "name": "一起看影院",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/zyp0426/fongmi-py/refs/heads/main/%E4%B8%80%E8%B5%B7%E7%9C%8B%E5%BD%B1%E9%99%A2.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "group": "影视"
+    },
+    {
+      "key": "py_0025",
+      "name": "不卡顿影视",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/zyp0426/fongmi-py/refs/heads/main/%E4%B8%8D%E5%8D%A1%E9%A1%BF%E5%BD%B1%E8%A7%86.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "group": "影视"
+    },
+    {
+      "key": "py_0026",
+      "name": "云朵影视",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/zyp0426/fongmi-py/refs/heads/main/%E4%BA%91%E6%9C%B5%E5%BD%B1%E8%A7%86.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "group": "影视"
+    },
+    {
+      "key": "py_0027",
+      "name": "凤梨音乐",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/zyp0426/fongmi-py/refs/heads/main/%E5%87%A4%E6%A2%A8%E9%9F%B3%E4%B9%90.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "group": "音乐音频"
+    },
+    {
+      "key": "py_0028",
+      "name": "剧迷",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/zyp0426/fongmi-py/refs/heads/main/%E5%89%A7%E8%BF%B7.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "group": "影视"
+    },
+    {
+      "key": "py_0029",
+      "name": "可可影视 (1)",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/zyp0426/fongmi-py/refs/heads/main/%E5%8F%AF%E5%8F%AF%E5%BD%B1%E8%A7%86%20(1).py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "group": "影视"
+    },
+    {
+      "key": "py_0030",
+      "name": "听友",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/zyp0426/fongmi-py/refs/heads/main/%E5%90%AC%E5%8F%8B.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "group": "音乐音频"
+    },
+    {
+      "key": "py_0035",
+      "name": "多多影视",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/zyp0426/fongmi-py/refs/heads/main/%E5%A4%9A%E5%A4%9A%E5%BD%B1%E8%A7%86.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "group": "影视"
+    },
+    {
+      "key": "py_0036",
+      "name": "大米星球",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/zyp0426/fongmi-py/refs/heads/main/%E5%A4%A7%E7%B1%B3%E6%98%9F%E7%90%83.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "group": "影视"
+    },
+    {
+      "key": "py_0038",
+      "name": "小苹果",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/zyp0426/fongmi-py/refs/heads/main/%E5%B0%8F%E8%8B%B9%E6%9E%9C.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "group": "影视"
+    },
+    {
+      "key": "py_0040",
+      "name": "影探4K",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/zyp0426/fongmi-py/refs/heads/main/%E5%BD%B1%E6%8E%A24K.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "group": "影视"
+    },
+    {
+      "key": "py_0044",
+      "name": "极速追剧",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/zyp0426/fongmi-py/refs/heads/main/%E6%9E%81%E9%80%9F%E8%BF%BD%E5%89%A7.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "group": "影视"
+    },
+    {
+      "key": "py_0049",
+      "name": "歪比巴卜4K（1）",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/zyp0426/fongmi-py/refs/heads/main/%E6%AD%AA%E6%AF%94%E5%B7%B4%E5%8D%9C4K%EF%BC%881%EF%BC%89.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "group": "影视"
+    },
+    {
+      "key": "py_0050",
+      "name": "永乐视频",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/zyp0426/fongmi-py/refs/heads/main/%E6%B0%B8%E4%B9%90%E8%A7%86%E9%A2%91.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "group": "影视"
+    },
+    {
+      "key": "py_0051",
+      "name": "河马剧场",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/zyp0426/fongmi-py/refs/heads/main/%E6%B2%B3%E9%A9%AC%E5%89%A7%E5%9C%BA.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "group": "短剧"
+    },
+    {
+      "key": "py_0053",
+      "name": "熊猫视频",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/zyp0426/fongmi-py/refs/heads/main/%E7%86%8A%E7%8C%AB%E8%A7%86%E9%A2%91.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "group": "影视"
+    },
+    {
+      "key": "py_0055",
+      "name": "电影网",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/zyp0426/fongmi-py/refs/heads/main/%E7%94%B5%E5%BD%B1%E7%BD%91.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "group": "影视"
+    },
+    {
+      "key": "py_0060",
+      "name": "移动4k",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/zyp0426/fongmi-py/refs/heads/main/%E7%A7%BB%E5%8A%A84k.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "group": "影视"
+    },
+    {
+      "key": "py_0062",
+      "name": "糯米短剧",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/zyp0426/fongmi-py/refs/heads/main/%E7%B3%AF%E7%B1%B3%E7%9F%AD%E5%89%A7.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "group": "短剧"
+    },
+    {
+      "key": "py_0063",
+      "name": "红果短剧[短](1)",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/zyp0426/fongmi-py/refs/heads/main/%E7%BA%A2%E6%9E%9C%E7%9F%AD%E5%89%A7%5B%E7%9F%AD%5D(1).py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "group": "短剧"
+    },
+    {
+      "key": "py_0068",
+      "name": "聚合短剧",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/zyp0426/fongmi-py/refs/heads/main/%E8%81%9A%E5%90%88%E7%9F%AD%E5%89%A7.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "group": "短剧"
+    },
+    {
+      "key": "py_0070",
+      "name": "臻彩4K",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/zyp0426/fongmi-py/refs/heads/main/%E8%87%BB%E5%BD%A94K.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "group": "影视"
+    },
+    {
+      "key": "py_0075",
+      "name": "金牌",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/zyp0426/fongmi-py/refs/heads/main/%E9%87%91%E7%89%8C.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "group": "影视"
+    },
+    {
+      "key": "py_0076",
+      "name": "金牌APP",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/zyp0426/fongmi-py/refs/heads/main/%E9%87%91%E7%89%8CAPP.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "group": "影视"
+    },
+    {
+      "key": "py_0077",
+      "name": "青桔短剧",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/zyp0426/fongmi-py/refs/heads/main/%E9%9D%92%E6%A1%94%E7%9F%AD%E5%89%A7.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "group": "短剧"
+    },
+    {
+      "key": "py_0078",
+      "name": "韩剧99",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/zyp0426/fongmi-py/refs/heads/main/%E9%9F%A9%E5%89%A799.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "group": "影视"
+    },
+    {
+      "key": "py_0079",
+      "name": "飞牛影视",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/zyp0426/fongmi-py/refs/heads/main/%E9%A3%9E%E7%89%9B%E5%BD%B1%E8%A7%86.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "group": "影视"
+    },
+    {
+      "key": "py_0081",
+      "name": "麦芽影视",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/zyp0426/fongmi-py/refs/heads/main/%E9%BA%A6%E8%8A%BD%E5%BD%B1%E8%A7%86.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "group": "影视"
+    }
+  ]
+}
