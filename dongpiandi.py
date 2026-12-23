@@ -66,7 +66,6 @@ class Spider(BaseSpider):
 
     # 分类映射：tab名 → kind 参数
     KINDS = [
-        ("all", "全部"),
         ("movie", "电影"),
         ("series", "剧集"),
         ("documentary", "纪录片"),
@@ -262,8 +261,6 @@ class Spider(BaseSpider):
         if filter:
             years = [str(y) for y in range(int(time.strftime("%Y")), 1979, -1)]
             for tid, _ in self.KINDS:
-                if tid == "all":
-                    continue
                 filters[tid] = [
                     {"key": "area", "name": "地区", "value": options(self.AREAS.get(tid, combined(self.AREAS)), short_area=True)},
                     {"key": "year", "name": "年份", "value": options(years)},
@@ -272,7 +269,7 @@ class Spider(BaseSpider):
         return {"class": classes, "filters": filters}
 
     def homeVideoContent(self):
-        return {"list": self.categoryContent("all", "1", False, {})["list"]}
+        return {"list": self.categoryContent("movie", "1", False, {})["list"]}
 
     def categoryContent(self, tid, pg, filter, extend):
         from urllib.parse import urlencode
@@ -285,9 +282,9 @@ class Spider(BaseSpider):
             extend = {}
 
         # Always browse the full catalog; ignore old cached ranking selections.
-        params = {"page": pg, "limit": 20}
-        if tid and tid != "all":
-            params["kind"] = tid
+        if not tid or tid == "all":
+            tid = "movie"
+        params = {"page": pg, "limit": 20, "kind": tid}
         # Unfiltered catalog is returned in descending updated_at order by the server.
         if tid and tid != "all":
             for key in ("area", "year", "genre"):
