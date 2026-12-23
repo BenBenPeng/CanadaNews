@@ -1,37 +1,10 @@
 {
   "sites": [
     {
-      "key": "dongpiandi1",
-      "name": "懂片帝1",
-      "type": 3,
-      "api": "https://raw.githubusercontent.com/wliqi495-create/jaychou123/main/yingshi/py9/%E6%87%82%E7%89%87%E5%B8%9DAI.py",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
-    },
-    {
-      "key": "dongpiandi2",
-      "name": "懂片帝2",
-      "type": 3,
-      "api": "https://raw.githubusercontent.com/qist/tvbox/master/py/%E6%87%82%E7%89%87%E5%B8%9D.py",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 0
-    },
-    {
       "key": "dongpiandi3",
-      "name": "懂片帝3",
+      "name": "懂片帝",
       "type": 3,
-      "api": "https://raw.githubusercontent.com/Li-Deng-Hui/ComponentProject/master/py/%E6%87%82%E7%89%87%E5%B8%9D_1794795275729.py",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
-    },
-    {
-      "key": "dongpiandi4",
-      "name": "懂片帝4",
-      "type": 3,
-      "api": "https://raw.githubusercontent.com/wliqi495-create/jaychou123/main/yingshi/pytesx/%E6%87%82%E7%89%87%E5%B8%9D.py",
+      "api": "https://raw.githubusercontent.com/BenBenPeng/CanadaNews/main/dongpiandi.py",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1
