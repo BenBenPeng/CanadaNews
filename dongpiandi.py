@@ -236,7 +236,7 @@ class Spider(BaseSpider):
     AREAS = {
         "movie": COMMON_AREAS + ["其他"],
         "series": COMMON_AREAS + ["其他"],
-        "documentary": ["中国大陆", "美国", "英国", "日本"],
+        "documentary": COMMON_AREAS + ["其他"],
         "anime": ["中国大陆", "日本", "美国"],
         "variety": COMMON_AREAS + ["其他"],
     }
@@ -293,7 +293,7 @@ class Spider(BaseSpider):
                 value = extend.get(key)
                 if not value:
                     continue
-                if key == "area" and value == "其他" and tid in ("movie", "series", "variety"):
+                if key == "area" and value == "其他" and tid in ("movie", "series", "documentary", "variety"):
                     params["exclude_areas"] = ",".join(self.COMMON_AREAS)
                 else:
                     params[key] = str(value)
