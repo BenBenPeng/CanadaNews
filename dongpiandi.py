@@ -68,7 +68,7 @@ class Spider(BaseSpider):
     KINDS = [
         ("movie", "电影"),
         ("series", "剧集"),
-        ("documentary", "纪录片"),
+        ("documentary", "纪录"),
         ("variety", "综艺"),
         ("anime", "动漫"),
     ]
