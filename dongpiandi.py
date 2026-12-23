@@ -291,7 +291,7 @@ class Spider(BaseSpider):
         params = {"page": pg, "limit": 20, "kind": tid}
         if tid == "series":
             params["exclude_kinds"] = "short_drama"
-            params["exclude_genres"] = "短剧,微短剧,AI短剧,网络短剧,竖屏短剧,横屏短剧,小短剧,迷你短剧"
+            params["exclude_genres"] = "短剧,微短剧,AI短剧,网络短剧,竖屏短剧,横屏短剧,小短剧,迷你短剧,网剧,网络剧,网络电视剧"
         # Unfiltered catalog is returned in descending updated_at order by the server.
         if tid and tid != "all":
             for key in ("area", "year", "genre"):
@@ -314,7 +314,7 @@ class Spider(BaseSpider):
                 genres = card.get("genres") or []
                 if isinstance(genres, str):
                     genres = [genres]
-                if card.get("content_kind") == "short_drama" or any("短剧" in str(tag) for tag in genres):
+                if card.get("content_kind") == "short_drama" or any(any(mark in str(tag) for mark in ("短剧", "网剧", "网络剧", "网络电视剧")) for tag in genres):
                     continue
             videos.append(self._parse_card(card))
 
