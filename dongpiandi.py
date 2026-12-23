@@ -69,17 +69,8 @@ class Spider(BaseSpider):
         ("all", "全部"),
         ("movie", "电影"),
         ("series", "剧集"),
-        ("short_drama", "短剧"),
         ("anime", "动漫"),
         ("variety", "综艺"),
-    ]
-
-    # 榜单映射
-    WINDOWS = [
-        ("day", "日榜"),
-        ("week", "周榜"),
-        ("month", "月榜"),
-        ("total", "总榜"),
     ]
 
     def __init__(self):
@@ -245,15 +236,13 @@ class Spider(BaseSpider):
         "series": ["中国大陆", "中国香港", "中国台湾", "美国", "韩国", "日本", "英国", "泰国"],
         "anime": ["中国大陆", "日本", "美国"],
         "variety": ["中国大陆", "韩国", "美国"],
-        "short_drama": ["中国大陆"],
     }
 
     GENRES = {
         "movie": ["剧情", "喜剧", "动作", "爱情", "科幻", "悬疑", "惊悚", "恐怖", "犯罪", "奇幻", "冒险", "战争", "家庭", "古装", "武侠"],
-        "series": ["剧情", "爱情", "悬疑", "犯罪", "喜剧", "古装", "动作", "奇幻", "都市", "韩剧", "美剧", "日剧", "欧美剧", "国产剧"],
+        "series": ["剧情", "爱情", "悬疑", "犯罪", "喜剧", "古装", "动作", "奇幻", "都市"],
         "anime": ["国产动漫", "日韩动漫", "日本动漫", "动作", "奇幻", "冒险", "剧情", "喜剧", "热血", "科幻", "恋爱", "悬疑"],
         "variety": ["综艺", "真人秀", "大陆综艺", "国产综艺", "日韩综艺", "欧美综艺", "音乐", "脱口秀", "晚会", "游戏", "美食"],
-        "short_drama": ["剧情", "爱情", "古装", "悬疑", "喜剧", "都市"],
     }
 
     def homeContent(self, filter):
@@ -267,12 +256,9 @@ class Spider(BaseSpider):
 
         filters = {}
         if filter:
-            window_values = [{"n": n, "v": v} for v, n in self.WINDOWS]
-            window_values.append({"n": "全部片库", "v": "catalog"})
             years = [str(y) for y in range(int(time.strftime("%Y")), 1979, -1)]
             for tid, _ in self.KINDS:
                 filters[tid] = [
-                    {"key": "window", "name": "榜单", "value": window_values},
                     {"key": "area", "name": "地区", "value": options(self.AREAS.get(tid, combined(self.AREAS)))},
                     {"key": "year", "name": "年份", "value": options(years)},
                     {"key": "genre", "name": "类型", "value": options(self.GENRES.get(tid, combined(self.GENRES)))},
@@ -280,21 +266,7 @@ class Spider(BaseSpider):
         return {"class": classes, "filters": filters}
 
     def homeVideoContent(self):
-        # 首页推荐：大家都在看（日榜快照）
-        data = self._get("/v1/feed/home", "?scope=public&mode=preview&sections=3&cards=12")
-        videos = []
-        for sec in data.get("sections", []):
-            if sec.get("id") == "feed_sec_everyone_watching" or sec.get("type") == "trend":
-                for card in sec.get("cards", []):
-                    videos.append(self._parse_card(card))
-                break
-        if not videos:
-            for sec in data.get("sections", []):
-                for card in sec.get("cards", []):
-                    videos.append(self._parse_card(card))
-                if videos:
-                    break
-        return {"list": videos}
+        return {"list": self.categoryContent("all", "1", False, {})["list"]}
 
     def categoryContent(self, tid, pg, filter, extend):
         from urllib.parse import urlencode
@@ -306,13 +278,8 @@ class Spider(BaseSpider):
         if not isinstance(extend, dict):
             extend = {}
 
-        window = extend.get("window") or "day"
-        params = {}
-        if window != "catalog":
-            if window not in dict(self.WINDOWS):
-                window = "day"
-            params.update({"sort": "trending", "window": window})
-        params.update({"page": pg, "limit": 20})
+        # Always browse the full catalog; ignore old cached ranking selections.
+        params = {"page": pg, "limit": 20}
         if tid and tid != "all":
             params["kind"] = tid
         for key in ("area", "year", "genre"):
