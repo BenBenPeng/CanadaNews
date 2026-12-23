@@ -237,7 +237,7 @@ class Spider(BaseSpider):
         "movie": COMMON_AREAS + ["其他"],
         "series": COMMON_AREAS + ["其他"],
         "documentary": COMMON_AREAS + ["其他"],
-        "anime": COMMON_AREAS + ["其他"],
+        "anime": ["中国大陆", "中国香港", "中国台湾", "日本", "韩国", "美国", "其他"],
         "variety": COMMON_AREAS + ["其他"],
     }
 
@@ -252,8 +252,10 @@ class Spider(BaseSpider):
     def homeContent(self, filter):
         classes = [{"type_id": tid, "type_name": tname} for tid, tname in self.KINDS]
 
-        def options(values, short_area=False):
+        def options(values, short_area=False, anime=False):
             names = {"中国大陆": "大陆", "中国香港": "香港", "中国台湾": "台湾"} if short_area else {}
+            if anime and short_area:
+                names["中国大陆"] = "中国"
             return [{"n": "全部", "v": ""}] + [{"n": names.get(value, value), "v": value} for value in values]
 
         def combined(groups):
@@ -264,7 +266,7 @@ class Spider(BaseSpider):
             years = [str(y) for y in range(int(time.strftime("%Y")), 1979, -1)]
             for tid, _ in self.KINDS:
                 filters[tid] = [
-                    {"key": "area", "name": "地区", "value": options(self.AREAS.get(tid, combined(self.AREAS)), short_area=True)},
+                    {"key": "area", "name": "地区", "value": options(self.AREAS.get(tid, combined(self.AREAS)), short_area=True, anime=tid == "anime")},
                     {"key": "year", "name": "年份", "value": options(years)},
                     {"key": "genre", "name": "类型", "value": options(self.GENRES.get(tid, combined(self.GENRES)))},
                 ]
@@ -294,7 +296,8 @@ class Spider(BaseSpider):
                 if not value:
                     continue
                 if key == "area" and value == "其他" and tid in ("movie", "series", "documentary", "variety", "anime"):
-                    params["exclude_areas"] = ",".join(self.COMMON_AREAS)
+                    excluded = self.AREAS["anime"][:-1] if tid == "anime" else self.COMMON_AREAS
+                    params["exclude_areas"] = ",".join(excluded)
                 else:
                     params[key] = str(value)
 
