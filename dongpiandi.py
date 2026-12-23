@@ -69,8 +69,9 @@ class Spider(BaseSpider):
         ("all", "全部"),
         ("movie", "电影"),
         ("series", "剧集"),
-        ("anime", "动漫"),
+        ("documentary", "纪录片"),
         ("variety", "综艺"),
+        ("anime", "动漫"),
     ]
 
     def __init__(self):
@@ -234,6 +235,7 @@ class Spider(BaseSpider):
     AREAS = {
         "movie": ["中国大陆", "中国香港", "中国台湾", "美国", "日本", "韩国", "英国", "法国", "印度", "加拿大"],
         "series": ["中国大陆", "中国香港", "中国台湾", "美国", "韩国", "日本", "英国", "泰国"],
+        "documentary": ["中国大陆", "美国", "英国", "日本"],
         "anime": ["中国大陆", "日本", "美国"],
         "variety": ["中国大陆", "韩国", "美国"],
     }
@@ -241,6 +243,7 @@ class Spider(BaseSpider):
     GENRES = {
         "movie": ["剧情", "喜剧", "动作", "爱情", "科幻", "悬疑", "惊悚", "恐怖", "犯罪", "奇幻", "冒险", "战争", "家庭", "古装", "武侠"],
         "series": ["剧情", "爱情", "悬疑", "犯罪", "喜剧", "古装", "动作", "奇幻", "都市"],
+        "documentary": ["纪录片", "历史", "自然", "人文", "科技"],
         "anime": ["国产动漫", "日韩动漫", "日本动漫", "动作", "奇幻", "冒险", "剧情", "喜剧", "热血", "科幻", "恋爱", "悬疑"],
         "variety": ["综艺", "真人秀", "大陆综艺", "国产综艺", "日韩综艺", "欧美综艺", "音乐", "脱口秀", "晚会", "游戏", "美食"],
     }
@@ -248,8 +251,9 @@ class Spider(BaseSpider):
     def homeContent(self, filter):
         classes = [{"type_id": tid, "type_name": tname} for tid, tname in self.KINDS]
 
-        def options(values):
-            return [{"n": "全部", "v": ""}] + [{"n": value, "v": value} for value in values]
+        def options(values, short_area=False):
+            names = {"中国大陆": "大陆", "中国香港": "香港", "中国台湾": "台湾"} if short_area else {}
+            return [{"n": "全部", "v": ""}] + [{"n": names.get(value, value), "v": value} for value in values]
 
         def combined(groups):
             return list(dict.fromkeys(value for values in groups.values() for value in values))
@@ -258,8 +262,10 @@ class Spider(BaseSpider):
         if filter:
             years = [str(y) for y in range(int(time.strftime("%Y")), 1979, -1)]
             for tid, _ in self.KINDS:
+                if tid == "all":
+                    continue
                 filters[tid] = [
-                    {"key": "area", "name": "地区", "value": options(self.AREAS.get(tid, combined(self.AREAS)))},
+                    {"key": "area", "name": "地区", "value": options(self.AREAS.get(tid, combined(self.AREAS)), short_area=True)},
                     {"key": "year", "name": "年份", "value": options(years)},
                     {"key": "genre", "name": "类型", "value": options(self.GENRES.get(tid, combined(self.GENRES)))},
                 ]
@@ -282,9 +288,11 @@ class Spider(BaseSpider):
         params = {"page": pg, "limit": 20}
         if tid and tid != "all":
             params["kind"] = tid
-        for key in ("area", "year", "genre"):
-            if extend.get(key):
-                params[key] = str(extend[key])
+        # Unfiltered catalog is returned in descending updated_at order by the server.
+        if tid and tid != "all":
+            for key in ("area", "year", "genre"):
+                if extend.get(key):
+                    params[key] = str(extend[key])
 
         search = "?" + urlencode(params)
         data = self._get("/v1/browse/catalog", search)
