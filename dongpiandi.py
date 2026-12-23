@@ -289,6 +289,9 @@ class Spider(BaseSpider):
         if not tid or tid == "all":
             tid = "movie"
         params = {"page": pg, "limit": 20, "kind": tid}
+        if tid == "series":
+            params["exclude_kinds"] = "short_drama"
+            params["exclude_genres"] = "短剧,微短剧,AI短剧,网络短剧,竖屏短剧,横屏短剧,小短剧,迷你短剧"
         # Unfiltered catalog is returned in descending updated_at order by the server.
         if tid and tid != "all":
             for key in ("area", "year", "genre"):
@@ -306,6 +309,13 @@ class Spider(BaseSpider):
 
         videos = []
         for card in data.get("cards", []):
+            # Some short dramas are incorrectly marked as series by the catalog.
+            if tid == "series":
+                genres = card.get("genres") or []
+                if isinstance(genres, str):
+                    genres = [genres]
+                if card.get("content_kind") == "short_drama" or any("短剧" in str(tag) for tag in genres):
+                    continue
             videos.append(self._parse_card(card))
 
         pagination = data.get("pagination", {}) or {}
